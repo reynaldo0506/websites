@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Web Design Portfolio</title>
+  <style>
+    /* Base Reset */
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {text-decoration: none; color: inherit;}
+
+    /* Navbar */
+    nav {
+      background: #111a2b;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffcc33;
+      text-shadow: 0 0 8px #ffcc33, 0 0 16px #ffcc33;
+      letter-spacing: 2px;
+      transition: text-shadow 0.3s;
+    }
+    nav .logo:hover {
+      text-shadow: 0 0 16px #fff700, 0 0 32px #ffcc33;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: #fff;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover {
+      color: #ffcc33;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 90vh;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #111a2b 0%, #3a4a6b 100%);
+      animation: gradientMove 8s ease-in-out infinite alternate;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .hero-content {
+      max-width: 500px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+    .btn {
+      display: inline-block;
+      background: #ffcc33;
+      color: #111a2b;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 10px #ffcc33a0;
+      position: relative;
+      z-index: 1;
+    }
+    .btn:hover {
+      background: #e6b800;
+      box-shadow: 0 0 20px #ffcc33, 0 0 40px #ffcc33a0;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 10%;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #222;
+    }
+
+    /* Services Grid */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .service {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    .service:hover {
+      transform: translateY(-5px);
+    }
+    .service h3 {
+      margin-bottom: 1rem;
+      color: #111a2b;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+    }
+    .contact a {
+      margin: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #111a2b;
+      color: #bbb;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      animation: footerFadeIn 2s 1;
+    }
+    @keyframes footerFadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: none;}
+    }
+
+    /* Floating Shapes in Hero */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+      pointer-events: none;
+      animation: floatShape 8s linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatShape {
+      0% { transform: translateY(0) scale(1);}
+      50% { transform: translateY(-40px) scale(1.1);}
+      100% { transform: translateY(0) scale(1);}
+    }
+
+    /* Section Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <!-- Floating shapes for decoration -->
+    <div id="floating-shapes"></div>
+    <div class="hero-content">
+      <h1>Professional Websites for Modern Businesses</h1>
+      <p>I design and develop clean, mobile-friendly websites that help businesses grow online.</p>
+      <a href="#services" class="btn">View My Services</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      I'm a web developer passionate about creating high-quality websites that deliver results.
+      From landing pages to e-commerce stores, I build digital experiences that connect
+      with your audience.
+    </p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>My Services</h2>
+    <div class="services">
+      <div class="service">
+        <h3>Business Websites</h3>
+        <p>Clean and professional websites for small businesses and startups.</p>
+      </div>
+      <div class="service">
+        <h3>E-commerce Stores</h3>
+        <p>Online stores with easy shopping experiences and payment integration.</p>
+      </div>
+      <div class="service">
+        <h3>Landing Pages</h3>
+        <p>High-converting landing pages for marketing and ad campaigns.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Sample Projects</h2>
+    <div class="services">
+      <div class="service">
+        <h3>Restaurant Website</h3>
+        <p>A modern website for a local restaurant with menu and booking features.</p>
+      </div>
+      <div class="service">
+        <h3>Online Store</h3>
+        <p>An e-commerce site with product catalog and payment system.</p>
+      </div>
+      <div class="service">
+        <h3>Portfolio Site</h3>
+        <p>A personal portfolio built to showcase work with a clean design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Let’s work together! Reach out via email or connect with me online.</p>
+    <a href="mailto:your@email.com" class="btn">Email Me</a>
+    <a href="#" class="btn">LinkedIn</a>
+    <a href="#" class="btn">GitHub</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MyPortfolio. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Decorative & Interactive JS -->
+  <script>
+    // Floating shapes in hero
+    const shapes = [
+      {size: 80, color: '#ffcc33', left: '10%', top: '60%', delay: '0s'},
+      {size: 50, color: '#fff', left: '70%', top: '30%', delay: '2s'},
+      {size: 100, color: '#3a4a6b', left: '40%', top: '80%', delay: '1s'},
+      {size: 60, color: '#ffcc33', left: '80%', top: '70%', delay: '3s'},
+      {size: 40, color: '#fff', left: '20%', top: '20%', delay: '1.5s'},
+    ];
+    const shapesContainer = document.getElementById('floating-shapes');
+    shapes.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'floating-shape';
+      el.style.width = el.style.height = s.size + 'px';
+      el.style.background = s.color;
+      el.style.left = s.left;
+      el.style.top = s.top;
+      el.style.animationDelay = s.delay;
+      shapesContainer.appendChild(el);
+    });
+
+    // Section reveal on scroll
+    function revealSections() {
+      document.querySelectorAll('section').forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) {
+          sec.classList.add('visible');
+        }
+      });
+    }
+    document.querySelectorAll('section').forEach(sec => sec.classList.add('reveal'));
+    window.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+  </script>
+</body>
+</html>
